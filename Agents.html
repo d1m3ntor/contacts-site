@@ -1,0 +1,321 @@
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Список представників по містах</title>
+  <style>
+    :root{
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #0f6cdb;
+      --accent: #10b981;
+      --border: #e5e7eb;
+    }
+    *{box-sizing:border-box}
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    /* контейнер сторінки */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      margin: 8px 0 12px;
+      text-align: center;
+    }
+
+    /* панель вибору міста */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.05);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 12px;
+      align-items: center;
+      width: 100%;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: .95rem;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 12px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #fff;
+    }
+
+    .inline-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+      transition: transform .02s ease;
+    }
+    .btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: rgba(0,0,0,.05);
+    }
+    .btn.ghost {
+      background: #f8fafc;
+    }
+    .btn:active { transform: scale(.98); }
+
+    /* карта відображення даних */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .field {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: grid;
+      gap: 6px;
+    }
+
+    .field small {
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    .field .value {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: #111;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .phone {
+      cursor: pointer;
+      color: #0b63e3;
+      text-decoration: underline;
+    }
+
+    /* адаптивність */
+    @media (max-width: 800px){
+      .row { grid-template-columns: 1fr; }
+      .card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Список представників за містами</h1>
+
+    <!-- меню вибору міста -->
+    <section class="panel" aria-label="Вибір міста">
+      <div class="row" style="grid-template-columns: 1fr 1fr;">
+        <div>
+          <label for="city-select">Місто</label>
+          <select id="city-select" aria-label="Виберіть місто">
+            <!-- Значення заповнюються вручну; порядок відповідно до наданих даних -->
+            <option value="">-- Виберіть місто --</option>
+            <option>Біла Церква</option>
+			<option>Вінниця</option>
+			<option>Дніпро</option>
+			<option>Житомир</option>
+			<option>Запоріжжя</option>
+			<option>Івано-Франківськ</option>
+			<option>Кам'янець-Подільський</option>
+			<option>Кременчук</option>
+			<option>Кривий Рі</option>
+			<option>Кропивницький</option>
+			<option>Київ (Проліски)</option>
+			<option>Миколаїв</option>
+			<option>Луцьк</option>
+			<option>Львів</option>
+			<option>Одеса</option>
+			<option>Павлоград</option>
+            <option>Полтава</option>
+            <option>Рівне</option>
+            <option>Суми</option>
+			<option>Тернопіль</option>
+            <option>Ужгород</option>
+            <option>Умань</option>
+            <option>Харків</option>
+            <option>Хмельницький</option>
+            <option>Черкаси</option>
+            <option>Чернігів</option>
+            <option>Чернівці</option>
+            <!-- Додати інші міста за потреби -->
+          </select>
+        </div>
+
+        <div class="inline-group" style="justify-content:flex-end;">
+          <button class="btn ghost" id="clearBtn" type="button" title="Очистити фільтр">Очистити</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Відображення даних для вибраного міста -->
+    <section id="output" aria-label="Дані по місту">
+      <!-- Карта даних заповнюватиметься JS-ом -->
+      <div class="card" id="infoGrid" style="display:none;">
+        <div class="field">
+          <small>Представник</small>
+          <div class="value" id="repName"></div>
+        </div>
+        <div class="field">
+          <small>Телефон</small>
+          <div class="value">
+            <span id="phone" class="phone" role="button" aria-label="Скопіювати номер телефону"></span>
+            <span id="phoneNote" style="color:#6b7280;font-size:.85em;">натисніть для копіювання</span>
+          </div>
+        </div>
+        <div class="field">
+          <small>Базове відділення</small>
+          <div class="value" id="baseBranch"></div>
+        </div>
+        <div class="field">
+          <small>Від 30 кг</small>
+          <div class="value" id="from30kg"></div>
+        </div>
+      </div>
+
+      <p id="emptyState" style="text-align:center; color:var(--muted); margin:20px 0 0;">
+        Виберіть місто щоб побачити дані.
+      </p>
+    </section>
+  </div>
+
+  <script>
+  // Дані
+  const data = [
+    { city: "Біла Церква", rep: "Фрідман Вікторія Едуардівна", phone: "0937947406", base: "№2", weight: "-" },
+      { city: "Вінниця", rep: "Кушнір Василь Васильович", phone: "0933935752", base: "№21", weight: "-" },
+      { city: "Дніпро", rep2: "Анохіна Світлана Петрівна", phone: "0631554991", base: "№4", weight: "-" },
+      { city: "Житомир", rep: "Скоропадський Віталій Михайлович", phone: "0674441465", base: "№5", weight: "№12" },
+      { city: "Запоріжжя", rep: "Прийменко Петро Павлович", phone: "0933935865", base: "№1", weight: "-" },
+      { city: "Івано-Франківськ", rep: "Кібіт Ярослав Васильович", phone: "0980429868", base: "№15", weight: "№1" },
+      { city: "Кам'янець-Подільський", rep: "Демків Андрій Михайлович (приватна особа!)", phone: "0677495575", base: "№2", weight: "№1" },
+      { city: "Кременчук", rep: "Городецька Ульяна Валеріївна", phone: "0677517075", base: "№18", weight: "-" },
+      { city: "Кривий Ріг", rep: "Лисенко Юрій Валерійович", phone: "0679397721", base: "№29", weight: "№2" },
+      { city: "Кропивницький", rep: "Касаткін Вячеслав Володимирович", phone: "0672238236", base: "№9", weight: "№2" },
+      { city: "Київ (Проліски)", rep: "Рарога Володимир Святославович", phone: "0633409322", base: "№141", weight: "-" },
+      { city: "Миколаїв", rep: "Кучеренко Володимир Володимирович", phone: "0952921457", base: "№16", weight: "-" },
+      { city: "Луцьк", rep: "Сергійчук Володимир Володимирович", phone: "0989889101", base: "№7", weight: "№1" },
+      { city: "Львів", rep: "Величко Руслан Анатолійович", phone: "0676704251", base: "№3", weight: "-" },
+	  { city: "Одеса", rep: "Разінкін Геннадій Станіславович", phone: "0930016444", base: "№8", weight: "-" },
+	  { city: "Павлоград", rep: "Петренко Євген Миколайович", phone: "0508886680", base: "№1", weight: "-" },
+	  { city: "Полтава", rep: "Прокопенко Анатолій Миколайович (приватна особа!)", phone: "0504040844", base: "№17", weight: "№32" },
+	  { city: "Рівне", rep: "Іванков Павло Павлович", phone: "0983718013", base: "№1", weight: "" },
+	  { city: "Суми", rep: "Гайсинський Євген Володимирович", phone: "0677563217", base: "№4", weight: "№5" },
+	  { city: "Тернопіль", rep: "Шаблій Павло Андрійович", phone: "0679879893", base: "№17", weight: "-" },
+	  { city: "Ужгород", rep: "Алексеєв Георгій Валерійович", phone: "0506726311", base: "№1", weight: "-" },
+	  { city: "Умань", rep: "Вовк Миколай Леонідович", phone: "0969369911", base: "№1", weight: "-" },
+	  { city: "Харків", rep: "Прибитков Сергій Володимирови", phone: "0637050112", base: "№78", weight: "-" },
+	  { city: "Хмельницький", rep: "Першин Павло Олександрович", phone: "0956457454", base: "№36", weight: "-" },
+	  { city: "Черкаси", rep: "Лутай Валентин Вікторович", phone: "0965065176", base: "№700", weight: "-" },
+	  { city: "Чернігів", rep: "Павленко Дмитро Миколайович", phone: "0936757904", base: "№14", weight: "-" },
+	  { city: "Чернівці", rep: "Аряєва Ксенія Миколаївна", phone: "0506732243", base: "№19", weight: "-" },
+  ];
+
+  // Структура для швидкого пошуку
+  const cityIndex = {};
+  data.forEach(d => {
+    if (!cityIndex[d.city]) cityIndex[d.city] = [];
+    cityIndex[d.city].push(d);
+  });
+
+  const select = document.getElementById('city-select');
+  const infoGrid = document.getElementById('infoGrid');
+  const emptyState = document.getElementById('emptyState');
+  const repName = document.getElementById('repName');
+  const phoneEl = document.getElementById('phone');
+  const baseBranch = document.getElementById('baseBranch');
+  const from30kg = document.getElementById('from30kg');
+
+  // Копіювання телефону
+  function copyToClipboard(text) {
+    if (!text) return;
+    navigator.clipboard?.writeText(text).then(() => {
+      const prev = phoneEl.textContent;
+      phoneEl.textContent = "Скопійовано: " + text;
+      setTimeout(() => { phoneEl.textContent = prev; }, 1000);
+    });
+  }
+
+  // Рендер міста
+  function renderCity(city) {
+    infoGrid.style.display = 'none';
+    emptyState.style.display = 'none';
+
+    if (!city || !cityIndex[city] || cityIndex[city].length === 0) {
+      emptyState.style.display = 'block';
+      return;
+    }
+
+    const item = cityIndex[city][0];
+    repName.textContent = item.rep || item.rep2 || "";
+    phoneEl.textContent = item.phone || "";
+    phoneEl.onclick = () => copyToClipboard(item.phone || "");
+    baseBranch.textContent = item.base || "";
+    from30kg.textContent = item.weight || "";
+    infoGrid.style.display = 'grid';
+  }
+
+  // Обробник вибору
+  select.addEventListener('change', e => renderCity(e.target.value));
+
+  // Кнопка очистити
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    select.value = "";
+    infoGrid.style.display = 'none';
+    emptyState.style.display = 'block';
+  });
+
+  emptyState.style.display = 'block';
+</script>
+</body>
+</html>
